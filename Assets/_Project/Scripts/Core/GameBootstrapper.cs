@@ -39,7 +39,21 @@ namespace UndergroundBusinessGame.Core
             SetupEnvironment();
             SetupNetwork();
 
-            sceneLoader.LoadSceneAsync(SceneName.GameScene).Forget();
+            StartGameAsync().Forget();
+        }
+
+        private async UniTaskVoid StartGameAsync()
+        {
+            ISceneLoadService sceneLoader = Container.Resolve<ISceneLoadService>();
+            await sceneLoader.LoadSceneAsync(SceneName.GameScene);
+
+            if (Application.isEditor && !NetworkManager.Singleton.IsHost && !NetworkManager.Singleton.IsClient)
+            {
+                if (!NetworkManager.Singleton.StartHost())
+                {
+                    Debug.LogError("[Bootstrapper] Failed to start Host.");
+                }
+            }
         }
 
         private void SetupEnvironment()
