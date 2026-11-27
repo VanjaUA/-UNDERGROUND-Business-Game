@@ -1,7 +1,12 @@
+#region
+
 using Cysharp.Threading.Tasks;
+using UndergroundBusinessGame.Gameplay;
 using UndergroundBusinessGame.Services;
 using Unity.Netcode;
 using UnityEngine;
+
+#endregion
 
 namespace UndergroundBusinessGame.Core
 {
@@ -9,7 +14,7 @@ namespace UndergroundBusinessGame.Core
     {
         public static DependencyContainer Container { get; private set; }
 
-        [SerializeField] private AppConfig appConfig;
+        [SerializeField] private AppConfigSO appConfig;
 
         private void Awake()
         {
@@ -38,8 +43,25 @@ namespace UndergroundBusinessGame.Core
 
             SetupEnvironment();
             SetupNetwork();
+            SetupGameplayServices();
 
             StartGameAsync().Forget();
+        }
+
+        private void SetupGameplayServices()
+        {
+            var boardConfig = appConfig.BoardConfig;
+            if (boardConfig == null)
+            {
+                Debug.LogError("[Bootstrapper] BoardConfig is not assigned in AppConfig!");
+                return;
+            }
+
+            ICellFactory cellFactory = new CellFactory(boardConfig.CellPrefab);
+            Container.Register(cellFactory);
+
+            IBoardService boardService = new BoardService(boardConfig, cellFactory);
+            Container.Register(boardService);
         }
 
         private async UniTaskVoid StartGameAsync()
@@ -54,6 +76,9 @@ namespace UndergroundBusinessGame.Core
                     Debug.LogError("[Bootstrapper] Failed to start Host.");
                 }
             }
+
+            IBoardService boardService = Container.Resolve<IBoardService>();
+            boardService.GenerateBoard();
         }
 
         private void SetupEnvironment()
@@ -61,6 +86,7 @@ namespace UndergroundBusinessGame.Core
             if (appConfig.CameraPrefab != null)
             {
                 GameObject cameraInstance = Instantiate(appConfig.CameraPrefab);
+                cameraInstance.name = "[MAIN_CAMERA]";
                 DontDestroyOnLoad(cameraInstance);
             }
             else
@@ -71,6 +97,7 @@ namespace UndergroundBusinessGame.Core
             if (appConfig.LightPrefab != null)
             {
                 GameObject lightInstance = Instantiate(appConfig.LightPrefab);
+                lightInstance.name = "[DIRECTIONAL_LIGHT]";
                 DontDestroyOnLoad(lightInstance);
             }
             else
@@ -85,6 +112,7 @@ namespace UndergroundBusinessGame.Core
             if (prefab != null)
             {
                 GameObject networkInstance = Instantiate(prefab);
+                networkInstance.name = "[NETWORK_MANAGER]";
                 DontDestroyOnLoad(networkInstance);
 
                 NetworkManager networkManager = networkInstance.GetComponent<NetworkManager>();

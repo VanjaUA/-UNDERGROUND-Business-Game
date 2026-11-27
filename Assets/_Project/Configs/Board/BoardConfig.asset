@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04a986aea85742b4d91e93413e5bdf72, type: 3}
+  m_Name: BoardConfig
+  m_EditorClassIdentifier: UndergroundBusinessGame.Runtime::UndergroundBusinessGame.Gameplay.BoardConfigSO
+  boardSideSize: 10
+  cellSpacing: 1.1
+  cellPrefab: {fileID: 6786654657984299720, guid: 520ace2dc9effca4c9340500332d985c, type: 3}
+  cells:
+  - {fileID: 11400000, guid: 7089378a7b2d6ab41803cc5ce71c6644, type: 2}
+  - {fileID: 11400000, guid: d1df7d8d7281bcd4db0e3c285831ded7, type: 2}
+  - {fileID: 11400000, guid: 5ff895e8b8858b74db151db20bf3f4b1, type: 2}
+  - {fileID: 11400000, guid: b6716c02b83bfe14fa854945af1f9c17, type: 2}

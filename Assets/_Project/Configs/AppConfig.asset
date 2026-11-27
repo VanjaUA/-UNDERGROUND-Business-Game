@@ -9,9 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f41d27895969e9458e66f870dbd852c, type: 3}
+  m_Script: {fileID: 11500000, guid: 3a1ff34ccfccaa345a9254fe2ea8fffe, type: 3}
   m_Name: AppConfig
-  m_EditorClassIdentifier: UndergroundBusinessGame.Runtime::UndergroundBusinessGame.Core.AppConfig
+  m_EditorClassIdentifier: UndergroundBusinessGame.Runtime::UndergroundBusinessGame.Core.AppConfigSO
   networkManagerPrefab: {fileID: 6994717098035246015, guid: 1151aaf54f873114289db903d1778612, type: 3}
   cameraPrefab: {fileID: 4083030403256380832, guid: 1cc72d9f736547546976ddca8a0572d0, type: 3}
   lightPrefab: {fileID: 6650324794786752624, guid: 4e3264cdd7ba6c041b7d3f1000bc2c17, type: 3}
+  boardConfig: {fileID: 11400000, guid: 044704a883b30c343aa35541fa2c7df1, type: 2}
